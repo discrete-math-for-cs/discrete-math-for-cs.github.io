@@ -217,7 +217,7 @@
         "header": "Week 7",
         "outcomes": "Proofs by contradiction, functions and cardinality",
         "CalendarInfo": " Dates: 11/09/26-11/13/26. No class on Wednesday November 11 in observance of Veterans Day.",
-        "ExpandInCalendar": true,
+        "ExpandInCalendar": false,
         "content": [
             {
                 "name": "Notes",
@@ -284,7 +284,7 @@
         "header": "Week 9",
         "outcomes": "Relations and Modular Arithmetic",
         "CalendarInfo": "Dates: 11/23/26-11/27/26.  No class on Friday November 27 in observance of Thanksgiving Holiday.  Test 2 in CBTF this week.  The test covers material in Weeks 5 through Week 9, corresponding to RQ5, RQ6, RQ7, and RQ8.  To study for the exam, we recommend reviewing class notes (e.g. annotations linked on the class website, supplementary video from the class website), reviewing homework (and its posted sample solutions), and in particular *working examples* (extra examples in lecture notes, review quizzes, discussion examples) and getting feedback (office hours and Piazza).",
-        "ExpandInCalendar": false,
+        "ExpandInCalendar": true,
         "content": [
             {
                 "name": "Notes",
@@ -316,7 +316,7 @@
         "header": "Week 10",
         "outcomes": "Relations and Clustering",
         "CalendarInfo": " Dates: 11/30/26 - 12/04/26",
-        "ExpandInCalendar": false,
+        "ExpandInCalendar": true,
         "content": [
             {
                 "name": "Notes",
@@ -375,7 +375,7 @@
             },
             {
                 "name": "Final exam",
-                "due": "Wednesday 12/09/26 at 11:30am in location TBA"
+                "due": "Wednesday 12/09/26 at 8am in location TBA"
             }
         ]
     }
