@@ -323,6 +323,10 @@
                 "source": "Week10.tex"
             },
             {
+                "name": "Discussion notes",
+                "source": "Week10DI_blank.pdf"
+            },
+            {
                 "name": "(Video) Diffie-Hellman and cryptography",
                 "source": "https://youtu.be/oKOwGlevpyg"
             }
