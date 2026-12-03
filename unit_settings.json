@@ -368,12 +368,20 @@
                 "source": "<div><p>Reminders regarding the use of Mandeville Auditorium (MANDE AUD):</p><ul><li>Usable seats with a fold-up tablet arm writing surface will be assigned to each student and are located in Rows A - M in the upper section.</li><li>Analog clocks are available in the space.</li><li>No students will be allowed into the auditorium prior to the arrival of the Instructor, TA, or Proctor. Mandeville Center staff are scheduled to open the auditorium 30 minutes before the start of the exam; please do not call Facilities Management to open the doors.</li><li>No food or drink, other than water, is allowed inside.  Water only in closed containers.</li><li>The walkways beside the seating must be kept clear of personal items, particularly the ADA ramp.</li></div>"
             },
             {
+                "name": "Instruction page for the final exam",
+                "source": "finalCSE20F26template.pdf"
+            },
+            {
                 "name": "Definitions that will be provided during the final exam",
                 "source": "definitions.pdf"
             },
             {
                 "name": "Learning outcomes for the course",
                 "source": "outcomes.pdf"
+            },
+            {
+                "name": "Seating chart for Mandeville Auditorium",
+                "source": "Mandeville_Auditorium_Seating_Chart_2023.pdf"
             }
         ],
         "Due Dates": [
