@@ -26,7 +26,8 @@
    {
       "name": "hw5-cardinality-functions-relations-CSE20F26",
       "addExtensions": true,
-      "Information": "This assignment must be completed in a group of 3. The assignment grade is based on (1) typed solutions and (2) a synchronous Q&A session with a TA about the assignment."
+      "Information": "This assignment must be completed in a group of 3. The assignment grade is based on (1) typed solutions and (2) a synchronous Q&A session with a TA about the assignment.",
+      "solutionsFile": "hw5-solutions-CSE20F26.pdf"
    },
    {
       "name": "finalpractice-CSE20F26",
