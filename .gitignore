@@ -17,4 +17,5 @@ notes/assignments-solutions/*
 notes/assignments/assignments-compiled.tex
 notes/archive/*
 grades/*.csv
+grades/*.pdf
 grades-archive/*
