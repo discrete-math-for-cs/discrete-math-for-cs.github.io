@@ -9,6 +9,8 @@ Usage:
     python generate_grade_reports.py input.csv output.pdf
     python generate_grade_reports.py input.csv output.pdf --columns "hw1,hw2,midterm,final"
     python generate_grade_reports.py input.csv output.pdf --columns "T1,T2,Final" --comment "Great work this quarter!"
+
+    python generate_grade_reports.py CSE20F26.grades.csv CSE20F26gradereport.pdf --columns "Letter Grade,Final Score, T1,T2,T3,T4,hw1grade,hw2grade,hw3grade,hw4grade,hw5grade,RQ1,RQ2,RQ3,RQ4,RQ5,RQ6,RQ7,RQ8,RQ9,Participation Average" --comment "We are not releasing the final exam  questions or grading details. You can drop by my Zoom office hours next quarter to review your exam and ask any followup questions about the course."
 """
 
 import argparse
