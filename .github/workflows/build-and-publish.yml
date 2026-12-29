@@ -35,11 +35,13 @@ jobs:
           which latexpand
           pwd
           ls
-
+      - name: Check generated notes
+        run: |
+          ls -la notes/lessons/
+          git status --porcelain notes/ generated/
+      
       - name: Create copy of website using makefile
         run: |
-          make index
-          make website
           make index
           make website
 
