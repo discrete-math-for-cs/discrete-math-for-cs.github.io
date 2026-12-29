@@ -108,16 +108,16 @@ jobs:
 #          echo "/Library/TeX/texbin" >> $GITHUB_PATH
 #          brew install pandoc
 #          echo "completed installing dependencies"
+#
+#      - name: Create copy of website using makefile
+#        run: |
+#          make index; make website; make index; make website
 
-      - name: Create copy of website using makefile
-        run: |
-          make index; make website; make index; make website
-
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
-        if: ${{ github.ref == 'refs/heads/main' }}
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./generated
-          publish_branch: published
+#      - name: Deploy
+#        uses: peaceiris/actions-gh-pages@v3
+#        if: ${{ github.ref == 'refs/heads/main' }}
+#        with:
+#          github_token: ${{ secrets.GITHUB_TOKEN }}
+#          publish_dir: ./generated
+#          publish_branch: published
 
