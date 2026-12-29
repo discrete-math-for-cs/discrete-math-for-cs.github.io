@@ -29,9 +29,8 @@ generated/last-index.txt: *.json *.py notes/lessons/*.tex notes/assignments/*.te
 	mkdir -p generated/notes/app
 	mkdir -p generated/notes/outcome
 	mkdir -p generated/notes/activity-snippets-flat
-# Dec 29 commenting out application and outcome compiling to debug Github action
-#	python3 weekly_compile_app.py
-#	python3 weekly_compile_outcome.py
+	python3 weekly_compile_app.py
+	python3 weekly_compile_outcome.py
 	python3 assignments_compiled.py
 	touch generated/last-index.txt
 
