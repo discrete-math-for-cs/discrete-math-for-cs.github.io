@@ -24,17 +24,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             texlive-latex-recommended texlive-fonts-recommended \
-            texlive-latex-extra pandoc
-          
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+            texlive-latex-extra texlive-extra-utils pandoc
     
-      - name: Install latexpand
-        run: |
-          pipx install latexpand
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
+      - name: Check latexpand
+        run: which latexpand && latexpand --help | head -5 || latexpand -V
 
       - name: Debugging info
         run: |
