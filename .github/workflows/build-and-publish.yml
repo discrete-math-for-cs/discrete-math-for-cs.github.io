@@ -44,8 +44,7 @@ jobs:
         if: steps.cache-tex.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends             texlive-latex-recommended texlive-fonts-recommended             texlive-latex-extra pandoc
-
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra pandoc latexpand
       - name: Debugging info
         run: |
           echo "Workspace: $GITHUB_WORKSPACE"
