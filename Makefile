@@ -84,7 +84,9 @@ generated/notes/app-flat/%.tex: generated/notes/app/%.tex resources/lesson-head.
 
 # generate expanded/flat version of lessons compiled tex files
 generated/notes/lessons-flat/%.tex: notes/lessons/%.tex resources/lesson-head.tex resources/discrete-math-packages.tex 
-	mkdir -p generated/notes/lessons-flat; cd generated/notes/lessons; latexpand $(<F) > ../lessons-flat/$(<F)
+	mkdir -p generated/notes/lessons-flat; cd notes/lessons; latexpand $(<F) > ../generated/notes/lessons-flat/$(<F)
+# Changed from original (below) on Dec 29 to match assignments pattern above
+#	mkdir -p generated/notes/lessons-flat; cd generated/notes/lessons; latexpand $(<F) > ../lessons-flat/$(<F)
 
 # Build website by copying over files, notes, resources, html, and style files to generated directory
 static-pages: generated-files generated-resources generated-notes generated-website 
@@ -108,7 +110,7 @@ generated-notes: $(patsubst notes/%,generated/notes/%,$(wildcard notes/*))
 
 generated/notes/%: notes/% ./notes/*/*
 	mkdir -p $@
-	cp -R $</ $@
+	cp -R $</. $@
 
 # Directory notes/activity-snippets contains tex files for outcomes and outcomes 
  generated-notes-activity-snippets: $(patsubst notes/activity-snippets/%,generated/notes/activity-snippets/%,$(wildcard notes/activity-snippets/*))
@@ -122,7 +124,7 @@ generated-website: $(patsubst website/%,generated/website/%,$(wildcard website/*
 
 generated/website/%: website/% website/*/* website/* 
 	mkdir -p $@
-	cp -R $</ $@
+	cp -R $</. $@
 
 generated/website/%: custom-html/% 
 	cp $< $@
