@@ -1,6 +1,5 @@
 name: build-and-publish
 
-# Controls when the workflow will run
 on:
   push:
     branches: [ main ]
@@ -8,7 +7,6 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
-# Cancel superseded runs on the same ref
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -18,37 +16,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Checks-out repository under $GITHUB_WORKSPACE, so job can access it
       - name: Check out repository
         uses: actions/checkout@v4
 
-      # Cache the TeX/pandoc install so later runs skip the ~long setup
-      - name: Cache TeX Live and pandoc
-        id: cache-tex
-        uses: actions/cache@v4
-        with:
-          path: |
-            /usr/share/texlive
-            /usr/bin/pdflatex
-            /usr/bin/pandoc
-          key: tex-linux-${{ hashFiles('Makefile', '**/.tex', '**/*.md') }}
-          
-      - name: Multi-line script to echo debug information
-        run: |
-          echo Debugging where we are: $GITHUB_WORKSPACE
-          pwd
-          ls
-          ls -l $GITHUB_WORKSPACE
-      
-      - name: Install dependencies
-        if: steps.cache-tex.outputs.cache-hit != 'true'
+      - name: Install TeX Live and pandoc
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra pandoc
-          pip install latexpand
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-recommended texlive-fonts-recommended \
+            texlive-latex-extra pandoc
+
+      - name: Install latexpand
+        run: |
+          pipx install latexpand
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
       - name: Debugging info
         run: |
           echo "Workspace: $GITHUB_WORKSPACE"
+          which latexpand
           pwd
           ls
 
@@ -66,6 +52,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./generated
           publish_branch: published
+
 
 # Original version using macos below
 # name: build-and-publish
