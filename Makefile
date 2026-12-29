@@ -84,7 +84,7 @@ generated/notes/app-flat/%.tex: generated/notes/app/%.tex resources/lesson-head.
 
 # generate expanded/flat version of lessons compiled tex files
 generated/notes/lessons-flat/%.tex: notes/lessons/%.tex resources/lesson-head.tex resources/discrete-math-packages.tex 
-	mkdir -p generated/notes/lessons-flat; cd notes/lessons; latexpand $(<F) > ../generated/notes/lessons-flat/$(<F)
+	mkdir -p generated/notes/lessons-flat; cd notes/lessons; latexpand $(<F) > ../../generated/notes/lessons-flat/$(<F)
 # Changed from original (below) on Dec 29 to match assignments pattern above
 #	mkdir -p generated/notes/lessons-flat; cd generated/notes/lessons; latexpand $(<F) > ../lessons-flat/$(<F)
 
