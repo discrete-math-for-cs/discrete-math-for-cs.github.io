@@ -26,12 +26,10 @@ jobs:
             texlive-latex-recommended texlive-fonts-recommended \
             texlive-latex-extra pandoc
           
-      - name: Debug pip index
-        run: |
-          python3 --version
-          pip --version
-          pip index versions latexpand || true
-          pip install --dry-run latexpand || true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
     
       - name: Install latexpand
         run: |
