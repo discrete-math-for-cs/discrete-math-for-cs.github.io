@@ -1,7 +1,7 @@
 \input{../../resources/assignment-head.tex}
 
 \title{hw1-definitions-and-notation}
-\date{Due: 10/06/26 at 5pm (no penalty late submission until 8am next morning)}
+\date{Due: 01/12/27 at 5pm (no penalty late submission until 8am next morning)}
 \begin{document}
 \maketitle
 \thispagestyle{fancy}
@@ -12,7 +12,7 @@
 You will practice reading and
 applying definitions to get comfortable working with mathematical language.
 
-{\bf Relevant class material}: Week 0 and 1.
+{\bf Relevant class material}: Week 1.
 
 You will submit this assignment via Gradescope
 (\href{https://www.gradescope.com}{https://www.gradescope.com}) 
@@ -28,11 +28,15 @@ in the assignment called ``hw1-definitions-and-notation''.
     \begin{enumerate}[labelindent=0pt, leftmargin=0pt]
         \item In class, we used $4$-tuples to represent the user ratings for four movies. 
         This representation is memory-efficient because we use the order of the components in the $4$-tuples to 
-        represent which move is being rated. However, it is not easily extended when we want to add new movies to the database.
+        represent which movie is being rated. However, it is not easily extended when we want to add new movies to the database.
         Define a new model that would allow us to represent the user ratings of movie databases where we allow for new movies to be added.
         Use only the data types we have talked about in class: sets, $n$-tuples, and strings. Explain the design choices
         that you used to define your model by referencing properties of the data-type(s) you choose.
-        Demonstrate your model by showing how the rating of the user who dislikes Superman, Wicked and likes KPop Demon Hunters, A Minecraft Movie is represented.
+        Demonstrate your model by showing how the rating of the user who dislikes Superman, dislikes Wicked,  likes KPop Demon Hunters and likes A Minecraft Movie is represented.
+
+        \item Add something new to your model: define some feature that would be useful to represent about the user's ratings of movies in a movie database and describe how you would extend either the original $4$-tuple model or your model from the previous part of the problem to 
+        support this new feature. Again, use only the data types we have talked about in class: sets, $n$-tuples, and strings. Explain the design choices
+        that you used to define your model by referencing properties of the data-type(s) you choose.
         
         \item
         Colors can be described as amounts of red, green, and blue mixed together
@@ -43,12 +47,23 @@ in the assignment called ``hw1-definitions-and-notation''.
         \end{quote}
         (This is the same definition as in the Week 1 Review quiz.)
         
-        Can you find two different $3$-tuples that represent colors that are indistinguishable to your eye? You can use the website in the footnote to play around
-        with different choices of red, green, and blue levels to see if you can distinguish between the resulting colors.
+        Can you find two different $3$-tuples that represent colors that are indistinguishable to your eye? 
         Why or why not? 
 
-        A complete answer will include the specific example $3$-tuples that work, along with a description of the colors that they represent and why they
+        Now consider a restricted set of $3$-tuples, where each component must come from the collection of numbers: 
+        \[
+        \{63, 127, 191, 255\}
+        \]
+        Can you find two different restricted $3$-tuples that represent colors that are indistinguishable to your eye? 
+        Why or why not? 
+
+        For each example, you can use the website in the footnote to play around
+        with different choices of red, green, and blue levels to see if you can distinguish between the resulting colors.
+
+        For each set of possible component colors, a complete answer will include the specific example $3$-tuples that work, along with a description of the colors that they represent and why they
         are indistinguishable, or an explanation of why there can't be such an example.
+
+        Extension questions (to think about; you don't need to write up a solution to these): what are the advantages or disadvantages for these two models of color representations? What other models of color representations might you define?
     \end{enumerate}
 
     \item Sets and functions

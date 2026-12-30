@@ -1,7 +1,121 @@
-\input{../../resources/assignment-head.tex}
+\documentclass[12pt, oneside]{article}
 
+\usepackage[letterpaper, scale=0.8, centering]{geometry}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0em}
+\setlength{\parskip}{1em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\rfoot{{\footnotesize Copyright Mia Minnes, 2027, Version \today~(\thepage)}}
+
+\usepackage{titlesec}
+
+\author{CSE020W27}
+
+\newcommand{\instructions}{{\bf For all HW assignments:} 
+These homework assignments must be done in groups of three students.
+Please ensure your name(s) and TSN(s)
+are clearly visible on the first page of your homework
+submission, start each question on a new page, and upload the PDF to Gradescope.
+If you're working in a group, {\it submit only one submission per group}: one partner uploads the
+submission through their Gradescope account and then adds the other group members to the Gradescope submission
+by selecting their name(s) in the ``Add Group Members'' dialog box. You will need to re-add your group member(s)
+every time you resubmit a new version of your assignment.
+
+All submitted homework for this class must be typed. 
+You can use a word processing editor if you like (Microsoft Word, Open Office, Notepad, Vim, Google Docs, etc.) 
+but you might find it useful to take this opportunity to learn LaTeX. 
+LaTeX is a markup language used widely in computer science and mathematics. 
+The homework assignments are typed using LaTeX and you can use the source files 
+as templates for typesetting your solutions.
+
+After you submit the PDF of the homework, you will meet with a TA for a Homework Q\&A session. This session is a primary component of your homework score. All group members must be present and able to fully participate in discussions of each question.
+
+
+{\bf Integrity reminders}
+\begin{itemize}
+\item Problems should be solved together, not divided up between the partners. The homework is
+designed to give you practice with the main concepts and techniques of the course, 
+while getting to know and learn from your classmates.
+\item Use only resources explicitly allowed for each assignment. Resources not affiliated with this quarter's version of the class may use inconsistent notation or definitions. When consulting resources, balance
+getting the help you need while also protecting the learning experience you will have when the `aha' moments of solving the problem authentically happen.
+\item Do not share written solutions or partial solutions for homework with 
+other students in the class who are not in your group. Doing so would dilute their learning 
+experience and detract from their success in the class.
+\end{itemize}
+
+When discussing your homework solutions, you should be prepared to describe
+\begin{itemize}
+\item The key ideas that establish the correctness of any final answers.
+\item What evidence demonstrates the soundness of your results and methods.
+\item What would need to change in the solution to solve a similar but different question.
+\end{itemize}
+A rule of thumb for the level of detail to include is to imagine someone who is taking the class alongside you but missed about a week's worth of content: does your writeup have enough detail for them to learn from it?
+
+To demonstrate your honest effort in answering homework questions, we 
+expect you to include your attempt to answer *each* part of the question. 
+If you get stuck with your attempt, you can still demonstrate 
+your effort by explaining where you got stuck and what 
+you did to try to get unstuck (e.g. reviewing annotated notes from class, checking the relevant textbook sections, looking up comparable questions on the relevant weekly review quizzes, asking questions on Piazza, 
+attending (instructor/TA/tutor) office hours, consulting generative AI tools, etc.). 
+}
+
+
+
+\usepackage{amssymb,amsmath,pifont,amsfonts,comment,enumerate,enumitem}
+\usepackage{currfile,xstring,hyperref,tabularx,graphicx,wasysym}
+\usepackage[labelformat=empty]{caption}
+\usepackage{xcolor}
+\usepackage{multicol,multirow,array,listings,tabularx,lastpage,textcomp,booktabs}
+
+\lstnewenvironment{algorithm}[1][] {   
+    \lstset{ mathescape=true,
+        frame=tB,
+        numbers=left, 
+        numberstyle=\tiny,
+        basicstyle=\rmfamily\scriptsize, 
+        keywordstyle=\color{black}\bfseries,
+        keywords={,procedure, div, for, to, input, output, return, datatype, function, in, if, else, foreach, while, begin, end, }
+        numbers=left,
+        xleftmargin=.04\textwidth,
+        #1
+    }
+}
+{}
+\lstnewenvironment{java}[1][]
+{   
+    \lstset{
+        language=java,
+        mathescape=true,
+        frame=tB,
+        numbers=left, 
+        numberstyle=\tiny,
+        basicstyle=\ttfamily\scriptsize, 
+        keywordstyle=\color{black}\bfseries,
+        keywords={, int, double, for, return, if, else, while, }
+        numbers=left,
+        xleftmargin=.04\textwidth,
+        #1
+    }
+}
+{}
+
+\newcommand\abs[1]{\lvert~#1~\rvert}
+\newcommand{\st}{\mid}
+
+\newcommand{\A}[0]{\texttt{A}}
+\newcommand{\C}[0]{\texttt{C}}
+\newcommand{\G}[0]{\texttt{G}}
+\newcommand{\U}[0]{\texttt{U}}
+
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+
+  
 \title{hw1-definitions-and-notation}
-\date{Due: 10/06/26 at 5pm (no penalty late submission until 8am next morning)}
+\date{Due: 01/12/27 at 5pm (no penalty late submission until 8am next morning)}
 \begin{document}
 \maketitle
 \thispagestyle{fancy}
@@ -12,7 +126,7 @@
 You will practice reading and
 applying definitions to get comfortable working with mathematical language.
 
-{\bf Relevant class material}: Week 0 and 1.
+{\bf Relevant class material}: Week 1.
 
 You will submit this assignment via Gradescope
 (\href{https://www.gradescope.com}{https://www.gradescope.com}) 
@@ -28,11 +142,15 @@ in the assignment called ``hw1-definitions-and-notation''.
     \begin{enumerate}[labelindent=0pt, leftmargin=0pt]
         \item In class, we used $4$-tuples to represent the user ratings for four movies. 
         This representation is memory-efficient because we use the order of the components in the $4$-tuples to 
-        represent which move is being rated. However, it is not easily extended when we want to add new movies to the database.
+        represent which movie is being rated. However, it is not easily extended when we want to add new movies to the database.
         Define a new model that would allow us to represent the user ratings of movie databases where we allow for new movies to be added.
         Use only the data types we have talked about in class: sets, $n$-tuples, and strings. Explain the design choices
         that you used to define your model by referencing properties of the data-type(s) you choose.
-        Demonstrate your model by showing how the rating of the user who dislikes Superman, Wicked and likes KPop Demon Hunters, A Minecraft Movie is represented.
+        Demonstrate your model by showing how the rating of the user who dislikes Superman, dislikes Wicked,  likes KPop Demon Hunters and likes A Minecraft Movie is represented.
+
+        \item Add something new to your model: define some feature that would be useful to represent about the user's ratings of movies in a movie database and describe how you would extend either the original $4$-tuple model or your model from the previous part of the problem to 
+        support this new feature. Again, use only the data types we have talked about in class: sets, $n$-tuples, and strings. Explain the design choices
+        that you used to define your model by referencing properties of the data-type(s) you choose.
         
         \item
         Colors can be described as amounts of red, green, and blue mixed together
@@ -43,12 +161,23 @@ in the assignment called ``hw1-definitions-and-notation''.
         \end{quote}
         (This is the same definition as in the Week 1 Review quiz.)
         
-        Can you find two different $3$-tuples that represent colors that are indistinguishable to your eye? You can use the website in the footnote to play around
-        with different choices of red, green, and blue levels to see if you can distinguish between the resulting colors.
+        Can you find two different $3$-tuples that represent colors that are indistinguishable to your eye? 
         Why or why not? 
 
-        A complete answer will include the specific example $3$-tuples that work, along with a description of the colors that they represent and why they
+        Now consider a restricted set of $3$-tuples, where each component must come from the collection of numbers: 
+        \[
+        \{63, 127, 191, 255\}
+        \]
+        Can you find two different restricted $3$-tuples that represent colors that are indistinguishable to your eye? 
+        Why or why not? 
+
+        For each example, you can use the website in the footnote to play around
+        with different choices of red, green, and blue levels to see if you can distinguish between the resulting colors.
+
+        For each set of possible component colors, a complete answer will include the specific example $3$-tuples that work, along with a description of the colors that they represent and why they
         are indistinguishable, or an explanation of why there can't be such an example.
+
+        Extension questions (to think about; you don't need to write up a solution to these): what are the advantages or disadvantages for these two models of color representations? What other models of color representations might you define?
     \end{enumerate}
 
     \item Sets and functions

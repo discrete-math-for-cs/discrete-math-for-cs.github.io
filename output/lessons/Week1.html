@@ -211,8 +211,11 @@ href="https://canvas.ucsd.edu//">https://canvas.ucsd.edu/</a>
 Instructor: Prof. Mia Minnes <span><span>"Minnes" rhymes with
 Guinness</span></span>, minnes@ucsd.edu, <a
 href="http://cseweb.ucsd.edu/~minnes">http://cseweb.ucsd.edu/ minnes</a>.
-CSE 020 team: One instructor + two TAs and three tutors + all of you</p>
+CSE 020 team: One instructor + two TAs and two tutors + all of you</p>
 <p>Fill in contact info for students around you, if you’d like:</p>
+<p><span><strong>Pro-tip</strong></span>: the first homework assignment
+is due soon and *must* be completed in a group of 3. Consider using this
+time to find your homework group!</p>
 <p>What you can find on the class website on <a
 href="https://canvas.ucsd.edu/">Canvas
 (https://canvas.ucsd.edu/)</a>:</p>
@@ -308,8 +311,8 @@ integers</p></li>
 <h3 class="unnumbered" id="todo">TODO:</h3>
 <div class="list">
 <p>#FinAid Assignment on Canvas <a
-href="https://canvas.ucsd.edu/courses/77744/assignments/1192300"
-class="uri">https://canvas.ucsd.edu/courses/77744/assignments/1192300</a></p>
+href="https://canvas.ucsd.edu/courses/80983/quizzes/278116"
+class="uri">https://canvas.ucsd.edu/courses/80983/quizzes/278116</a></p>
 <p>Read the syllabus on Canvas</p>
 <p>Schedule your Test 1 and Test 2 times at PrairieTest
 (http://us.prairietest.com)</p>
@@ -318,7 +321,7 @@ class="uri">https://canvas.ucsd.edu/courses/77744/assignments/1192300</a></p>
 (https://piazza.com/ ) find-a-teammate tool</p>
 <p>Homework assignment 1 (due Tuesday of Week 2)</p>
 </div>
-<h1 class="unnumbered" id="week-0-friday-modeling-applications">Week 0
+<h1 class="unnumbered" id="week-1-friday-modeling-applications">Week 1
 Friday: Modeling applications</h1>
 <p>What data should we encode about each Netflix account holder to help
 us make effective recommendations?</p>
@@ -411,14 +414,21 @@ class="math inline">\(\lambda\)</span>.</p>
 set</strong></span> and is denoted <span
 class="math inline">\(\{\}\)</span> or <span
 class="math inline">\(\emptyset\)</span>.</p>
-<p>In the table below, each row represents a user’s ratings of movies:
- (check) indicates the person liked the movie,  (x) that they didn’t,
-and <span class="math inline">\(\bullet\)</span> (dot) that they didn’t
-rate it one way or another (neutral rating or didn’t watch). Can encode
-these ratings numerically with <span class="math inline">\(1\)</span>
-for  (check), <span class="math inline">\(-1\)</span> for  (x), and
-<span class="math inline">\(0\)</span> for <span
-class="math inline">\(\bullet\)</span> (dot).</p>
+<p>One way of encoding a user’s rating of movies is with an <span
+class="math inline">\(n\)</span>-tuple, where <span
+class="math inline">\(n\)</span> is the number of movies in the
+database, and where there is a predefined ordering on the movies of the
+database. The <span class="math inline">\(i\)</span>th components of the
+<span class="math inline">\(n\)</span>-tuple encodes the user’s rating
+for the <span class="math inline">\(i\)</span>th movie in this ordering.
+We use <span class="math inline">\(1\)</span> to encode that a user
+liked the movie, <span class="math inline">\(-1\)</span> to encode that
+a user didn’t like the movie, and <span class="math inline">\(0\)</span>
+if they didn’t rate it one way or the other (neutral rating or didn’t
+watch the movie).</p>
+<p>Demonstrate this model by showing how the rating of the user who
+dislikes Superman, dislikes Wicked, likes KPop Demon Hunters and likes A
+Minecraft Movie is represented.</p>
 <div class="center">
 <table>
 <thead>
@@ -457,7 +467,8 @@ class="math inline">\(P_2\)</span></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
+<td style="text-align: center;"><span
+class="math inline">\(\bullet\)</span></td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -474,25 +485,8 @@ class="math inline">\(P_3\)</span></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: center;"><span
-class="math inline">\(P_4\)</span></td>
 <td style="text-align: center;"><span
 class="math inline">\(\bullet\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -523,10 +517,11 @@ class="math inline">\(You\)</span></td>
 </tbody>
 </table>
 </div>
-<p><span><strong>Conclusion</strong></span>: Modeling involves choosing
-data types to represent and organize data</p>
-<h1 class="unnumbered" id="week-1-monday-defining-sets">Week 1 Monday:
-Defining sets</h1>
+<p><span><em>To think about: which of these ratings are most similar to
+each other?</em></span> <span><strong>Conclusion</strong></span>:
+Modeling involves choosing data types to represent and organize data</p>
+<h1 class="unnumbered" id="week-1-wednesday-defining-sets">Week 1
+Wednesday: Defining sets</h1>
 <h2 class="unnumbered" id="notation-and-prerequisites">Notation and
 prerequisites</h2>
 <div class="center">
@@ -791,8 +786,8 @@ class="math inline">\(\texttt{G}\texttt{G}\texttt{G}\texttt{G}\)</span></td>
 </tbody>
 </table>
 </div>
-<h1 class="unnumbered" id="week-1-wednesday-defining-functions">Week 1
-Wednesday: Defining functions</h1>
+<h1 class="unnumbered" id="week-1-friday-defining-functions">Week 1
+Friday: Defining functions</h1>
 <div class="center">
 <table>
 <thead>
@@ -991,189 +986,5 @@ B &amp;\textit{basecount}(~(s b_1, b_2)~) &amp; =
 b_2 \\
         \end{cases}
 \end{array}\]</span></p>
-<h1 class="unnumbered"
-id="week-1-friday-sets-functions-and-algorithms">Week 1 Friday: Sets,
-functions, and algorithms</h1>
-<p>Let’s practice with functions related to some of our applications so
-far.</p>
-<p>Recall: We model the collection of user ratings of the four movies
-Superman, Wicked, KPop Demon Hunters, A Minecraft Movie as the set <span
-class="math inline">\(\{-1,0,1\}^4\)</span> . One function that compares
-pairs of ratings is <span class="math display">\[d_0: \{-1,0,1\}^4
-\times \{-1,0,1\}^4 \to \mathbb{R}\]</span> given by <span
-class="math display">\[d_0 (~(~ (x_1, x_2, x_3, x_4), (y_1, y_2, y_3,
-y_4) ~) ~) = \sqrt{ (x_1 - y_1)^2 + (x_2 - y_2)^2 + (x_3 -y_3)^2 + (x_4
--y_4)^2}\]</span></p>
-<p>Notice: any ordered pair of ratings is an okay input to <span
-class="math inline">\(d_0\)</span>.</p>
-<p>Notice: there are (at most) <span class="math display">\[(3 \cdot 3
-\cdot 3 \cdot 3)\cdot (3 \cdot 3 \cdot 3 \cdot 3) = 3^8 = 6561\]</span>
-many pairs of ratings. There are therefore lots and lots of real numbers
-that are not the output of <span class="math inline">\(d_0\)</span>.</p>
-<p>Recall: RNA is made up of strands of four different bases that encode
-genomic information in specific ways.<br />
-The bases are elements of the set <span class="math inline">\(B  =
-\{\texttt{A}, \texttt{C}, \texttt{U}, \texttt{G}\}\)</span>. The set of
-RNA strands <span class="math inline">\(S\)</span> is defined
-(recursively) by: <span class="math display">\[\begin{array}{ll}
-\textrm{Basis Step: } &amp; \texttt{A}\in S, \texttt{C}\in S,
-\texttt{U}\in S, \texttt{G}\in S \\
-\textrm{Recursive Step: } &amp; \textrm{If } s \in S\textrm{ and }b \in
-B \textrm{, then }sb \in S
-\end{array}\]</span> where <span class="math inline">\(sb\)</span> is
-string concatenation.</p>
-<p><span><strong>Pro-tip</strong></span>: informal definitions sometime
-use <span class="math inline">\(\cdots\)</span> to indicate “continue
-the pattern”. Often, to make this pattern precise we use recursive
-definitions.</p>
-<div class="center">
-<table>
-<thead>
-<tr>
-<th
-style="text-align: left;"><span><span><strong>Name</strong></span></span></th>
-<th
-style="text-align: center;"><span><span><strong>Domain</strong></span></span></th>
-<th
-style="text-align: center;"><span><span><strong>Codomain</strong></span></span></th>
-<th
-style="text-align: left;"><span><span><strong>Rule</strong></span></span></th>
-<th
-style="text-align: left;"><span><span><strong>Example</strong></span></span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><span
-class="math inline">\(rnalen\)</span></td>
-<td style="text-align: center;"><span
-class="math inline">\(S\)</span></td>
-<td style="text-align: center;"><span
-class="math inline">\(\mathbb{Z}^+\)</span></td>
-<td style="text-align: left;"><span><span
-class="math display">\[\begin{aligned}
-    &amp;\textrm{Basis Step:} \\
-    &amp;\textrm{If } b \in B\textrm{ then } \textit{rnalen}(b) = 1 \\
-    &amp;\textrm{Recursive Step:}\\
-    &amp;\textrm{If } s \in S\textrm{ and } b \in B\textrm{, then  }\\
-    &amp;\textit{rnalen}(sb) = 1 + \textit{rnalen}(s)
-    
-\end{aligned}\]</span></span></td>
-<td style="text-align: left;"><span><span
-class="math display">\[\begin{aligned}
-        rnalen(\texttt{A}\texttt{C}) &amp;\overset{\text{rec step}}{=} 1
-+rnalen(\texttt{A}) \\
-        &amp;\overset{\text{basis step}}{=} 1 + 1 = 2
-    
-\end{aligned}\]</span></span></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span
-class="math inline">\(basecount\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(S \times
-B\)</span></td>
-<td style="text-align: center;"><span
-class="math inline">\(\mathbb{N}\)</span></td>
-<td style="text-align: left;"><span><span
-class="math display">\[\begin{aligned}
-    &amp;\textrm{Basis Step:} \\
-    &amp;\textrm{If } b_1 \in B, b_2 \in B \textrm{ then} \\
-    &amp;basecount(~(b_1, b_2)~) = \\
-    &amp;\begin{cases}
-        1 &amp; \textrm{when } b_1 = b_2 \\
-        0 &amp; \textrm{when } b_1 \neq b_2 \\
-    \end{cases}\\
-    &amp;\textrm{Recursive Step:}\\
-    &amp;\textrm{If } s \in S, b_1 \in B, b_2 \in B\\
-    &amp;basecount(~(sb_1, b_2)~) = \\
-    &amp;\begin{cases}
-        1 + \textit{basecount}(~(s, b_2)~) &amp; \textrm{when } b_1 =
-b_2 \\
-        \textit{basecount}(~(s, b_2)~) &amp; \textrm{when } b_1 \neq b_2
-\\
-    \end{cases}
-    
-\end{aligned}\]</span></span></td>
-<td style="text-align: left;"><span><span
-class="math display">\[\begin{aligned}
-        basecount(~(\texttt{A}\texttt{C}\texttt{U}, \texttt{C})~) =
-    
-\end{aligned}\]</span></span></td>
-</tr>
-<tr>
-<td style="text-align: left;">“<span class="math inline">\(2\)</span> to
-the power of”</td>
-<td style="text-align: center;"><span
-class="math inline">\(\mathbb{N}\)</span></td>
-<td style="text-align: center;"><span
-class="math inline">\(\mathbb{N}\)</span></td>
-<td style="text-align: left;"><span><span
-class="math display">\[\begin{aligned}
-&amp;\textrm{Basis Step:} \\
-&amp;2^0= 1 \\
-&amp;\textrm{Recursive Step:}\\
-&amp;\textrm{If } n \in \mathbb{N}, 2^{n+1} = \phantom{2 \cdot 2^n}
-\end{aligned}\]</span></span></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr>
-<td style="text-align: left;">“<span class="math inline">\(b\)</span> to
-the power of <span class="math inline">\(i\)</span>”</td>
-<td style="text-align: center;"><span class="math inline">\(\mathbb{Z}^+
-\times \mathbb{N}\)</span></td>
-<td style="text-align: center;"><span
-class="math inline">\(\mathbb{N}\)</span></td>
-<td style="text-align: left;"><span><span
-class="math display">\[\begin{aligned}
-&amp;\textrm{Basis Step:} \\
-&amp;b^0 = 1 \\
-&amp;\textrm{Recursive Step:}\\
-&amp;\textrm{If } i \in \mathbb{N}, b^{i+1} = b \cdot b^i
-\end{aligned}\]</span></span></td>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><span><strong>Integer division and remainders</strong></span> (aka
-The Division Algorithm) Let <span class="math inline">\(n\)</span> be an
-integer and <span class="math inline">\(d\)</span> a positive integer.
-There are unique integers <span class="math inline">\(q\)</span> and
-<span class="math inline">\(r\)</span>, with <span
-class="math inline">\(0 \leq r &lt; d\)</span>, such that <span
-class="math inline">\(n = dq + r\)</span>. In this case, <span
-class="math inline">\(d\)</span> is called the divisor, <span
-class="math inline">\(n\)</span> is called the dividend, <span
-class="math inline">\(q\)</span> is called the quotient, and <span
-class="math inline">\(r\)</span> is called the remainder.</p>
-<p>Because these numbers are guaranteed to exist, the following
-functions are well-defined:</p>
-<p><span class="math inline">\(\textbf{ div } : \mathbb{Z} \times
-\mathbb{Z}^+ \to \mathbb{Z}\)</span> given by <span
-class="math inline">\(\textbf{ div } ( ~(n,d)~)\)</span> is the quotient
-when <span class="math inline">\(n\)</span> is the dividend and <span
-class="math inline">\(d\)</span> is the divisor.</p>
-<p><span class="math inline">\(\textbf{ mod } : \mathbb{Z} \times
-\mathbb{Z}^+ \to \mathbb{Z}\)</span> given by <span
-class="math inline">\(\textbf{ mod } ( ~(n,d)~)\)</span> is the
-remainder when <span class="math inline">\(n\)</span> is the dividend
-and <span class="math inline">\(d\)</span> is the divisor.</p>
-<p>Because these functions are so important, we sometimes use the
-notation <span class="math inline">\(n \textbf{ div } d = \textbf{ div }
-( ~(n,d)~)\)</span> and <span class="math inline">\(n \textbf{ mod } d =
-\textbf{ mod } (~(n,d)~)\)</span>.</p>
-<p><span><strong>Pro-tip</strong></span>: The functions <span
-class="math inline">\(\textbf{ div }\)</span> and <span
-class="math inline">\(\textbf{ mod }\)</span> are similar to (but not
-exactly the same as) the operators <span
-class="math inline">\(/\)</span> and <span
-class="math inline">\(\%\)</span> in Java and python.</p>
-<p><span><em>Example calculations</em></span>:</p>
-<p><span class="math inline">\(20 \textbf{ div } 4\)</span></p>
-<p><span class="math inline">\(20 \textbf{ mod } 4\)</span></p>
-<p><span class="math inline">\(20 \textbf{ div } 3\)</span></p>
-<p><span class="math inline">\(20 \textbf{ mod } 3\)</span></p>
-<p><span class="math inline">\(-20 \textbf{ div } 3\)</span></p>
-<p><span class="math inline">\(-20 \textbf{ mod } 3\)</span></p>
 </body>
 </html>
