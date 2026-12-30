@@ -138,7 +138,7 @@ def generate_latex_output(outcomes_dict, json_structure, only_in_weekly, only_in
     latex_content += "\\pagestyle{fancy}\n"
     latex_content += "\\fancyhf{}\n"
     latex_content += "\\renewcommand{\\headrulewidth}{0pt}\n"
-    latex_content += "\\rfoot{{\\footnotesize Learning Outcomes for CSE 020. Copyright Mia Minnes, Fall 2026}}\n\n"
+    latex_content += "\\rfoot{{\\footnotesize Learning Outcomes for CSE 020. Copyright Mia Minnes, Winter 2027}}\n\n"
     latex_content += "\\usepackage{titlesec}\n\n"
     latex_content += "\\titleformat{\\section}[runin]{\\normalfont\\Large\\bfseries}{Outcome}{0.3em}{}"
     latex_content += "\\titleformat{\subsection}[runin]{\\normalfont\\large\\bfseries}{Outcome}{0.3em}{}"

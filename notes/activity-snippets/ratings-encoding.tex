@@ -1,12 +1,23 @@
 %! app: Recommendation Systems
 %! outcome: data types
 
-In the table  below,  each row represents a user's ratings of movies: 
-\cmark~(check) indicates the person liked the movie, \xmark~(x)
-that they didn't, and $\bullet$ (dot) that they didn't rate it one way or 
-another (neutral rating or didn't watch). Can encode
-these ratings numerically with $1$ for \cmark~(check), $-1$ for \xmark~(x), 
-and $0$ for $\bullet$ (dot).
+One way of encoding a user's rating of movies is with an $n$-tuple, 
+where $n$ is the number of movies in the database, and where there
+is a predefined ordering on the movies of the database. The $i$th 
+components of the $n$-tuple encodes the user's rating for the $i$th movie
+in this ordering. We use $1$ to encode that a user liked the movie, $-1$ to 
+encode that a user didn't like the movie, and $0$ if they didn't rate it one
+way or the other (neutral rating or didn't watch the movie).
+
+\vfill
+Demonstrate this model by showing how the rating of the user who dislikes Superman, dislikes Wicked, likes KPop Demon Hunters and likes A Minecraft Movie is represented.
+
+%In the table  below,  each row represents a user's ratings of movies: 
+%\cmark~(check) indicates the person liked the movie, \xmark~(x)
+%that they didn't, and $\bullet$ (dot) that they didn't rate it one way or 
+%another (neutral rating or didn't watch). Can encode
+%these ratings numerically with $1$ for \cmark~(check), $-1$ for \xmark~(x), 
+%and $0$ for $\bullet$ (dot).
 
 \vfill
 
@@ -14,15 +25,15 @@ and $0$ for $\bullet$ (dot).
 \begin{tabular}{c|cccc||c}
 Person & Superman & Wicked & KPop Demon Hunters & A Minecraft Movie & Ratings written as a $4$-tuple\\
 \hline
-$P_1$     & \xmark & $\bullet$ & \cmark & \phantom{$(-1, 0, 1, 1)$} \\
+$P_1$     & \xmark & $\bullet$ & \cmark & \cmark & \phantom{$(-1, 0, 1, 1)$} \\
 &&&& \\
-$P_2$     & \cmark & \cmark & \xmark & \phantom{$(1, 1, -1, 1)$} \\
+$P_2$     & \cmark & \cmark & \xmark & $\bullet$ & \phantom{$(1, 1, -1, 1)$} \\
 &&&& \\
-$P_3$     & \cmark & \cmark & \cmark & \phantom{$(1, 1, 1, 1)$} \\
-&&&& \\
-$P_4$     & $\bullet$ & \xmark & \cmark &  \\
+$P_3$     & \cmark & \cmark & \cmark &$\bullet$ &  \phantom{$(1, 1, 1, 1)$} \\
 &&&& \\
 $You$     &  &  &  &  \\
 &&&& \\
 \end{tabular}
 \end{center}
+
+{\it To think about: which of these ratings are most similar to each other?}
